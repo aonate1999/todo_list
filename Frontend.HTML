@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>Lista de Tareas</title>
+      <!-- Enlaza estilos y scripts relativos al mismo directorio del HTML -->
+      <link rel="stylesheet" href="./css/Style.css" />
+</head>
+<body>
+   <main class="todo-app">
+      <h1>Lista de Tareas</h1>
+      <p>¿Qué haremos hoy?</p>
+
+      <form id="todo-form" class="todo-form">
+         <input id="todo-input" type="text" placeholder="Escribe una tarea..." required />
+         <button type="submit">Añadir</button>
+      </form>
+
+      <div class="controls">
+         <button id="contrast-toggle" class="btn-contrast" aria-pressed="false">Contraste</button>
+         <button id="clear-completed" class="btn-secondary">Borrar completadas</button>
+      </div>
+
+      <ul id="todo-list" class="todo-list" aria-live="polite"></ul>
+   </main>
+
+   <script>
+      // Por defecto la app intentará conectar al servidor local.
+      // Cambia o elimina esta línea si prefieres usar localStorage únicamente.
+      window.API_BASE = 'http://localhost:3000';
+   </script>
+   <script>
+      // Contraste blanco/negro: alterna la clase `high-contrast` en <body>
+      document.addEventListener('DOMContentLoaded', function () {
+         const toggle = document.getElementById('contrast-toggle');
+         const storageKey = 'highContrastEnabled';
+
+         function applyContrast(enabled) {
+            document.body.classList.toggle('high-contrast', enabled);
+            if (toggle) toggle.setAttribute('aria-pressed', enabled ? 'true' : 'false');
+         }
+
+         // Leer preferencia guardada
+         const saved = localStorage.getItem(storageKey);
+         applyContrast(saved === 'true');
+
+         if (toggle) {
+            toggle.addEventListener('click', function () {
+               const enabled = document.body.classList.toggle('high-contrast');
+               localStorage.setItem(storageKey, enabled ? 'true' : 'false');
+               toggle.setAttribute('aria-pressed', enabled ? 'true' : 'false');
+            });
+         }
+      });
+   </script>
+
+   <!-- Script principal de la app -->
+   <script src="./js/main.js" defer></script>
+</body>
+</html>
+
