@@ -1,0 +1,124 @@
+# .gitignore generado para proyecto general
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Archivos de entorno / secretos
+.env
+.env.*
+*.key
+*.pem
+*.secret
+
+# Logs y reportes
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Dependencias y artefactos de compilación
+node_modules/
+dist/
+build/
+out/
+public/build/
+.cache/
+.parcel-cache/
+.vscode/.history
+
+# Node lock (opcional: no ignorar si quieres reproducibilidad)
+# package-lock.json
+# yarn.lock
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+venv/
+.envrc
+.env.local
+.env.*.local
+pip-wheel-metadata/
+*.egg-info/
+dist/
+build/
+
+# Java / Kotlin / Gradle / Maven
+target/
+*.class
+*.jar
+*.war
+*.ear
+*.iml
+.gradle/
+build/
+
+# Go
+bin/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Rust
+target/
+
+# Ruby
+*.gem
+*.rbc
+.bundle/
+vendor/bundle/
+log/
+tmp/
+
+# C/C++
+*.o
+*.obj
+*.so
+*.exe
+*.out
+build/
+
+# IDEs y editores
+.vscode/
+.idea/
+*.sublime-workspace
+*.sublime-project
+
+# JetBrains
+/.idea/
+/*.iml
+out/
+
+# Visual Studio
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Archives and compressed files
+*.zip
+*.tar.gz
+*.rar
+*.7z
+
+# Otros (locks, database, coverage)
+*.sqlite
+*.sqlite3
+*.db
+coverage/
+*.coverage
+coverage.xml
+.nyc_output/
+
+# Docker
+docker-compose.override.yml
+Dockerfile.*.local
+
+# node: optional cache dirs
+.pnp.*

@@ -8,12 +8,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Optional API base URL. If set (e.g. window.API_BASE = 'http://localhost:3000'),
   // the app will sync with the backend. Otherwise falls back to localStorage.
-  const API_BASE = window.API_BASE || '';
+  
+  // API para guardar en la web ####
+  const API_BASE = 'http://localhost:3000';  
 
   let tasks = [];
 
   // --- Persistence helpers (dual: API or localStorage) ---
   async function save() {
+    console.log('Guardando', API_BASE);
     if (API_BASE) {
       try {
         await fetch(`${API_BASE}/tasks/bulk`, {
@@ -22,7 +25,7 @@ document.addEventListener('DOMContentLoaded', () => {
           body: JSON.stringify(tasks),
         });
       } catch (e) {
-        // ignore network errors (fallback to localStorage)
+        //// ignore network errors (fallback to localStorage)
         localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
       }
     } else {
@@ -31,6 +34,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   async function load() {
+    console.log('Cargando', API_BASE);
     if (API_BASE) {
       try {
         const res = await fetch(`${API_BASE}/tasks`);
@@ -103,7 +107,9 @@ document.addEventListener('DOMContentLoaded', () => {
   function addTask(text) {
     const task = { id: Date.now().toString(), text: text.trim(), completed: false };
     tasks.unshift(task);
-    save().then(render);
+    let res = save().then(render);
+    console.log(res);
+    //save().then(render);
   }
 
   function toggleTask(id) {
@@ -125,6 +131,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Event listeners
   form.addEventListener('submit', (e) => {
+    console.log('Añadiendo tarea');
     e.preventDefault();
     const val = input.value;
     if (!val.trim()) return;
